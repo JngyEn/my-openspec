@@ -39,6 +39,13 @@ artifacts:
 
 
       This is the foundation - specs, design, and tasks all build on this.
+
+
+      **Language**: Write all artifact content in the user's preferred language.
+      Infer it from the conversation context (locale, explicit instructions, or
+      the language the user is using). If the user communicates in Chinese, write
+      in Chinese; if in English, write in English. Tailor all communication to
+      match.
     requires: []
   - id: specs
     generates: specs/**/*.md
@@ -137,6 +144,13 @@ artifacts:
 
 
       Specs should be testable - each scenario is a potential test case.
+
+
+      **Language**: Write all artifact content in the user's preferred language.
+      Infer it from the conversation context (locale, explicit instructions, or
+      the language the user is using). If the user communicates in Chinese, write
+      in Chinese; if in English, write in English. Tailor all communication to
+      match.
     requires:
       - proposal
   - id: design
@@ -182,6 +196,13 @@ artifacts:
 
 
       Good design docs explain the "why" behind technical decisions.
+
+
+      **Language**: Write all artifact content in the user's preferred language.
+      Infer it from the conversation context (locale, explicit instructions, or
+      the language the user is using). If the user communicates in Chinese, write
+      in Chinese; if in English, write in English. Tailor all communication to
+      match.
     requires:
       - specs
       - proposal
@@ -200,9 +221,14 @@ artifacts:
 
       THREE PHASES (in order):
 
-      1. INTENT ALIGNMENT — First, understand and confirm. Summarize key
-         decisions from specs/design back to the user. Ask "Is this what you
-         intended?" Don't challenge yet — align mental models first.
+      1. INTENT ALIGNMENT — Walk through key decisions one at a time as a
+         narrative, not a summary dump. Read the artifacts (proposal, specs,
+         design) and identify the key decisions within them — these vary by
+         change. For each key decision: explain what was decided and why,
+         then ask the user to confirm or correct. Pick ONE decision per
+         round. Let the artifact content guide what you cover; don't force
+         categories that don't apply to this change. When all key decisions
+         have been walked through and confirmed, Phase 1 is complete.
 
       2. OPEN QUESTIONS — Read design.md's "Open Questions" section. For each
          unresolved question: present concrete options, recommend one with
@@ -221,12 +247,22 @@ artifacts:
         judgment is needed
 
       AFTER EACH Q&A ROUND: Update this file to record the discussion and check
-      relevant progress items. When you open the file to update it, you will
-      re-read the REMINDER at the top — follow those rules strictly.
+      relevant progress items. If the user's decision changes anything in
+      proposal.md, specs/, or design.md, edit that upstream artifact immediately
+      — don't defer. When you open the file to update it, you will re-read the
+      REMINDER at the top — follow those rules strictly.
 
       PROGRESS REQUIREMENT: The alignment-review.md cannot be written until
       every checkbox in the Review Progress section is marked complete. Do not
       skip phases or combine them.
+
+
+      **Language**: ALL interaction and artifact content MUST be in the user's
+      preferred language. Respect the language the user uses in conversation
+      — this is critical. If the user writes in Chinese, communicate and write
+      all review content in Chinese. If in English, use English. NEVER switch
+      languages mid-review. Detect the language from conversation context and
+      locale preferences.
     requires:
       - specs
       - design
@@ -254,6 +290,14 @@ artifacts:
 
       Keep it concise. review-checklist.md already contains the detailed Q&A
       log — this file is the summary, not a redo.
+
+
+      **Language**: ALL interaction and artifact content MUST be in the user's
+      preferred language. Respect the language the user uses in conversation
+      — this is critical. If the user writes in Chinese, communicate and write
+      all review content in Chinese. If in English, use English. NEVER switch
+      languages mid-review. Detect the language from conversation context and
+      locale preferences.
     requires:
       - review-checklist
       - specs
@@ -314,6 +358,13 @@ artifacts:
       Generate tasks from the latest proposal, specs, and design, using alignment-review.md and review-checklist.md to verify no confirmed review decisions are missed.
 
       Each task should be verifiable - you know when it's done.
+
+
+      **Language**: Write all artifact content in the user's preferred language.
+      Infer it from the conversation context (locale, explicit instructions, or
+      the language the user is using). If the user communicates in Chinese, write
+      in Chinese; if in English, write in English. Tailor all communication to
+      match.
     requires:
       - specs
       - design
@@ -324,3 +375,8 @@ apply:
   tracks: tasks.md
   instruction: |
     Read context files (including alignment-review.md and review-checklist.md for design rationale). Work through pending tasks, mark complete as you go. Pause if you hit blockers or need clarification.
+
+    **Language**: Use the user's preferred language for all communication and
+    artifact content. Detect it from the conversation context, locale, and
+    explicit preferences. Communication must match the language the user
+    is using.

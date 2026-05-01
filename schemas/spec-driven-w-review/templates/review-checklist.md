@@ -4,15 +4,18 @@
 ╔═════════════════════════════════════════════════════════════════╗
 ║  REVIEW RULES — RE-READ BEFORE EVERY UPDATE TO THIS FILE        ║
 ╠═════════════════════════════════════════════════════════════════╣
-║ 1. ONE question per round. Wait for user response.              ║
+║ 1. ONE question per round. Wait for user response. Check        ║
+║    progress section at start of each round to pick next item.   ║
 ║ 2. ALWAYS provide concrete options + mark one as recommended    ║
 ║    with a brief reason. Never ask "what do you think?" bare.    ║
-║ 3. PRIORITY: resolve Open Questions (Phase 2) before Phase 3.   ║
-║ 4. Phase 1 first: understand & confirm intent, THEN challenge.  ║
-║ 5. Mark checkbox ONLY when the item is genuinely resolved.      ║
-║ 6. Do NOT proceed to next phase until current phase is done.    ║
-║ 7. At start of each round, check Phase Progress to pick next.   ║
-║ 8. If answer is in the codebase, resolve silently — only ask    ║
+║ 3. Phases: 1 (confirm intent, walk through artifact decisions   ║
+║    one by one) → 2 (resolve open questions from design.md)      ║
+║    → 3 (stress-test design). Complete each before advancing.    ║
+║ 4. Mark checkbox ONLY when the item is genuinely resolved.      ║
+║ 5. If review reveals a change to proposal/specs/design:         ║
+║    EDIT that upstream artifact immediately. Sync back —         ║
+║    don't just note it in this file.                             ║
+║ 6. If answer is in the codebase, resolve silently — only ask    ║
 ║    when human judgment is genuinely needed.                     ║
 ╚═════════════════════════════════════════════════════════════════╝
 -->
@@ -23,11 +26,10 @@
 
 ### Phase 1: Intent Alignment
 
-- [ ] Review and summarize specs (key requirements, scenarios)
-- [ ] Confirm specs match user intent
-- [ ] Review and summarize design (key decisions, architecture)
-- [ ] Confirm design matches user intent
-- [ ] Identify and confirm any scope discrepancies
+- [ ] Walk through proposal and confirm key points
+- [ ] Walk through specs and confirm key points
+- [ ] Walk through design and confirm key points
+- [ ] Resolve cross-artifact discrepancies
 
 ### Phase 2: Open Questions
 
@@ -76,15 +78,19 @@
 
 ## Phase 1: Intent Alignment Details
 
-<!-- Record the alignment discussion. What did the artifacts say? Did the user agree? -->
+<!-- Record decision-by-decision alignment. Walk through each key point from the artifacts. -->
 
-### Specs Summary & Confirmation
+### Proposal
 
-<!-- Summarize specs and record user confirmation -->
+<!-- Key decisions from proposal. Record user confirmation or corrections. -->
 
-### Design Summary & Confirmation
+### Specs
 
-<!-- Summarize design decisions and record user confirmation -->
+<!-- Key decisions from specs. Record user confirmation or corrections. -->
+
+### Design
+
+<!-- Key decisions from design. Record user confirmation or corrections. -->
 
 ---
 
