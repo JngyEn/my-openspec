@@ -9,6 +9,9 @@
 - `schemas/spec-driven-w-review/` — 核心内容
   - `schema.yaml` — 工作流定义
   - `templates/` — 各 artifact 的模板文件
+- `skills/` — Agent skill 文件（项目根，版本控制）
+  - `openspec-read-specs/SKILL.md` — 指导 Agent 阅读和解析 OpenSpec specs 目录
+  - `openspec-read-specs/references/spec-format.md` — spec 格式的完整示例参考（按需加载）
 - `openspec-refs/` — **OpenSpec 官方文档本地缓存**（已 gitignore），创建/编辑 schema 时务必参考，尤其是 `customization.md`
 - `.gitignore` — 注意 `openspec-refs` 始终不应提交
 
