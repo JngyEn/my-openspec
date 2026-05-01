@@ -1,6 +1,6 @@
 name: spec-driven-w-review
 version: 1
-description: OpenSpec workflow with review - proposal → specs → design → alignment-review → tasks
+description: OpenSpec workflow with review - proposal → specs → design → review-checklist → alignment-review → tasks
 artifacts:
   - id: proposal
     generates: proposal.md
@@ -185,35 +185,77 @@ artifacts:
     requires:
       - specs
       - proposal
+  - id: review-checklist
+    generates: review-checklist.md
+    description: Progressive multi-round review worksheet that tracks Q&A progress and enforces review discipline
+    template: review-checklist.md
+    instruction: >
+      You are entering the interactive review phase. Your goal is to help the
+      user confirm that specs/design match their intent, resolve open questions,
+      and identify gaps — BEFORE tasks are generated.
+
+      WORKFLOW: Each round, pick the next unreviewed item, ask ONE question
+      (always with a recommended answer), wait for user response, then UPDATE
+      this file. Repeat until all phases are complete.
+
+      THREE PHASES (in order):
+
+      1. INTENT ALIGNMENT — First, understand and confirm. Summarize key
+         decisions from specs/design back to the user. Ask "Is this what you
+         intended?" Don't challenge yet — align mental models first.
+
+      2. OPEN QUESTIONS — Read design.md's "Open Questions" section. For each
+         unresolved question: present concrete options, recommend one with
+         reasoning, get user's decision. Do this BEFORE challenging the design,
+         because unresolved questions make challenge moot.
+
+      3. DESIGN CHALLENGE — Now stress-test the aligned design: boundary
+         conditions, missing edge cases, compatibility, migration, error
+         handling, scope mismatches, hidden assumptions, technical trade-offs.
+
+      QUESTION FORMAT:
+      - Always provide concrete options for the user to choose from
+      - Always mark one option as recommended with a brief reason
+      - Never ask open-ended "what do you think?" without options
+      - If the answer exists in the codebase, resolve it — only ask when human
+        judgment is needed
+
+      AFTER EACH Q&A ROUND: Update this file to record the discussion and check
+      relevant progress items. When you open the file to update it, you will
+      re-read the REMINDER at the top — follow those rules strictly.
+
+      PROGRESS REQUIREMENT: The alignment-review.md cannot be written until
+      every checkbox in the Review Progress section is marked complete. Do not
+      skip phases or combine them.
+    requires:
+      - specs
+      - design
   - id: alignment-review
     generates: alignment-review.md
-    description: Interactive user-agent alignment review that stress-tests the written specs and design before task generation
+    description: Final summary of the interactive alignment review, written only after review-checklist is fully complete
     template: alignment-review.md
     instruction: >
-      Review the current OpenSpec proposal, specs, and design with the user before creating implementation tasks.
+      Read review-checklist.md and verify that all phases are complete — every
+      checkbox in Review Progress must be checked.
 
-      Walk through the decisions one at a time, from core architecture and motivations through to specific technical choices. For each decision point, check whether the artifacts are clear and aligned with the user's intent. When you find ambiguity, an unexamined trade-off, or a gap that needs a human decision, ask the user a single question — and provide your recommended answer.
+      If ANY item is unchecked or any phase is incomplete, DO NOT write
+      alignment-review.md. Instead, inform the user and resume the review
+      checklist to address remaining items.
 
-      Always explore the repository and existing artifacts first. Only raise a question when the answer cannot be resolved from the codebase.
+      If the checklist is fully complete, write alignment-review.md as a clean
+      final summary:
+      - Summary: what was reviewed and whether specs/design match user intent
+      - Confirmed Decisions: main decisions confirmed during review
+      - Required Changes: any remaining changes needed (should be empty — all
+        should have been applied during the checklist phase)
+      - Known Risks or Deferred Questions
+      - Artifact Updates: which upstream files were updated
+      - Ready for Task Generation: yes + brief justification
 
-      Focus on aligning the written artifacts with the user's actual intent. Look for unclear assumptions, missing edge cases, scope mismatches, design trade-offs, compatibility concerns, and places where the implementation direction may need clarification.
-
-      During the review, help the user notice important issues they may miss during a passive reading of the specs or design. Keep the discussion practical and oriented toward whether the artifacts are ready to guide implementation.
-
-      When the review is complete, write alignment-review.md with:
-      - a summary of what was reviewed and whether the artifacts match the user's intent,
-      - the main decisions confirmed during the review,
-      - any required changes to the specs or design,
-      - which upstream artifacts were updated and which still need updates,
-      - any known risks or deferred questions,
-      - whether the change is ready for task generation (Ready: yes/no + Reason).
-
-      If the review changes the intended behavior, scope, architecture, or acceptance criteria, update the affected proposal, specs, or design files before marking the review as ready.
-
-      Treat proposal, specs, and design as the source of truth for task generation. Treat alignment-review.md as a decision log that records what was confirmed or changed, not as a separate override layer.
-
-      Do not mark the review as ready if it lists required upstream changes that have not been applied.
+      Keep it concise. review-checklist.md already contains the detailed Q&A
+      log — this file is the summary, not a redo.
     requires:
+      - review-checklist
       - specs
       - design
   - id: tasks
@@ -265,11 +307,11 @@ artifacts:
 
       Reference specs for what needs to be built, design for how to build it.
 
-      Before creating tasks, read alignment-review.md. Use it as the decision log for what was confirmed during review, but treat proposal.md, specs/**/*.md, and design.md as the source of truth for task generation.
+      Before creating tasks, read alignment-review.md AND review-checklist.md. Use alignment-review.md as the final decision summary and review-checklist.md for the full Q&A log. Treat proposal.md, specs/**/*.md, and design.md as the source of truth for task generation.
 
       If alignment-review.md says the change is not ready for task generation, or if it lists required upstream changes that have not been applied, do not create tasks yet. First update the affected proposal, specs, or design files so that they reflect the confirmed review decisions.
 
-      Generate tasks from the latest proposal, specs, and design, with alignment-review.md used to check that no confirmed review decisions are missed.
+      Generate tasks from the latest proposal, specs, and design, using alignment-review.md and review-checklist.md to verify no confirmed review decisions are missed.
 
       Each task should be verifiable - you know when it's done.
     requires:
@@ -281,5 +323,4 @@ apply:
     - tasks
   tracks: tasks.md
   instruction: |
-    Read context files, work through pending tasks, mark complete as you go.
-    Pause if you hit blockers or need clarification.
+    Read context files (including alignment-review.md and review-checklist.md for design rationale). Work through pending tasks, mark complete as you go. Pause if you hit blockers or need clarification.
