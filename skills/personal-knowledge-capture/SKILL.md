@@ -1,7 +1,7 @@
 ---
 name: personal-knowledge-capture
 description: |
-  Capture personal reflections, life lessons, ideas, and plans through conversation,
+  Capture personal reflections, life lessons, source-based insights, ideas, and plans through conversation,
   then persist them either to Feishu knowledge docs or to local markdown files with
   change history. Use when the user wants to turn life experience, inspiration, or
   planning discussion into durable personal knowledge.
@@ -14,6 +14,7 @@ This skill applies OpenSpec-style change/review/merge thinking to personal knowl
 It is for:
 - personal experience reflection, such as renting, internship, interview, work, and life lessons
 - idea exploration, such as product, technical, career, or life inspirations
+- source-based reflection, such as insights after reading an article, Feishu doc, book excerpt, or research material
 - planning discussions, such as goals, constraints, options, and next steps
 
 It is not for:
@@ -61,6 +62,7 @@ Choose the dominant type and load the matching reference:
 | --- | --- | --- |
 | Experience, lesson, retrospective | Experience reflection | `references/type-experience-reflection.md` |
 | Idea, inspiration, possibility | Inspiration discussion | `references/type-inspiration-discussion.md` |
+| Article, document, book excerpt, research material, reading insight | Source-based reflection | `references/type-source-based-reflection.md` |
 | Goal, decision, options, roadmap | Planning | `references/type-planning.md` |
 
 If the discussion spans multiple types, pick the primary one and mention secondary angles in the draft.
