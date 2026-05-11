@@ -12,6 +12,8 @@
 - `skills/` — Agent skill 文件（项目根，版本控制）
   - `openspec-read-specs/SKILL.md` — 指导 Agent 阅读和解析 OpenSpec specs 目录
   - `openspec-read-specs/references/spec-format.md` — spec 格式的完整示例参考（按需加载）
+  - `personal-knowledge-capture/SKILL.md` — 将生活反思、灵感和规划讨论沉淀为飞书或本地 Markdown 知识文档
+  - `personal-knowledge-capture/references/` — 存储后端、审读流程、文档骨架和内容类型指引
 - `openspec-refs/` — **OpenSpec 官方文档本地缓存**（已 gitignore），创建/编辑 schema 时务必参考，尤其是 `customization.md`
 - `.gitignore` — 注意 `openspec-refs` 始终不应提交
 
